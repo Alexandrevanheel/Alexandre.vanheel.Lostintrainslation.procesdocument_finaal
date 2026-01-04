@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 2 - Reflectie & StuDay</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --color-primary-light: #c8b6ff;
+        --color-primary-dark: #8e6bf0;
+        --color-text-light: #ffffff;
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --glass-bg: rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        --glow-strength: rgba(200, 182, 255, 0.3);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        color: var(--color-text-light);
+        line-height: 1.6;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1f2740, #501d5a, #b35935, #18607f);
+        background-size: 400% 400%;
+        animation: fluidBackground 20s ease infinite;
+        display: flex;
+        flex-direction: column;
+      }
+
+      @keyframes fluidBackground {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* --- EXACTE DROPDOWN STYLE UIT INDEX --- */
+      .floating-nav {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        z-index: 9999;
+      }
+      .dropdown-button {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        padding: 12px 20px;
+        border-radius: 15px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--glass-shadow);
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: 200px;
+        background: rgba(30, 20, 50, 0.9);
+        backdrop-filter: blur(25px);
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content a {
+        color: white;
+        padding: 12px 20px;
+        text-decoration: none;
+        display: block;
+        transition: 0.3s;
+      }
+      .dropdown-content a:hover {
+        background: rgba(200, 182, 255, 0.2);
+        color: var(--color-primary-light);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      /* HEADER NAV */
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .logo-title h1 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      .back-btn {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 10px 20px;
+        border-radius: 50px;
+        border: 1px solid var(--glass-border);
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .back-btn:hover {
+        background: var(--color-primary-light);
+        color: #1f2740;
+        box-shadow: 0 0 20px var(--color-primary-light);
+      }
+
+      /* BENTO GRID LAYOUT */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .bento-item {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: var(--glass-shadow);
+        transition: transform 0.3s ease, border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .bento-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--color-primary-light);
+      }
+
+      .hero-item {
+        grid-column: span 3;
+        text-align: center;
+      }
+      .main-text {
+        grid-column: span 2;
+      }
+      .side-item {
+        grid-column: span 1;
+      }
+      .image-focus {
+        grid-column: span 2;
+        padding: 15px;
+      }
+      .small-box {
+        grid-column: span 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .full-width {
+        grid-column: span 3;
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0;
+        color: var(--color-primary-light);
+      }
+      h3 {
+        font-size: 1.3rem;
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--color-primary-light);
+      }
+
+      .image-focus img {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+      .caption {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 15px;
+        text-align: center;
+        opacity: 0.7;
+      }
+
+      .button-item {
+        grid-column: span 3;
+        display: flex;
+        justify-content: center;
+        background: none;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      .action-link {
+        width: 100%;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 25px;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: 0.3s ease;
+        text-align: center;
+        box-shadow: var(--glass-shadow);
+      }
+
+      .action-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-3px);
+        border-color: var(--color-primary-light);
+        box-shadow: 0 10px 25px var(--glow-strength);
+      }
+
+      .action-link i {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+
+      @media (max-width: 900px) {
+        .floating-nav {
+          position: relative;
+          top: 0;
+          right: 0;
+          margin-bottom: 20px;
+          display: flex;
+          justify-content: center;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-item,
+        .main-text,
+        .side-item,
+        .image-focus,
+        .small-box,
+        .full-width,
+        .button-item {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="floating-nav">
+      <div class="dropdown">
+        <button class="dropdown-button">
+          Snel naar week... <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content">
+          <a href="index.html">Home</a>
+          <a href="week1.html">Week 1</a>
+          <a href="week2.html">Week 2</a>
+          <a href="week3.html">Week 3</a>
+          <a href="week4.html">Week 4</a>
+          <a href="week5.html">Week 5</a>
+          <a href="week6.html">Week 6</a>
+          <a href="week7.html">Week 7</a>
+          <a href="week8.html">Week 8</a>
+          <a href="week9.html">Week 9</a>
+          <a href="week10.html">Week 10</a>
+          <a href="week11.html">Week 11</a>
+          <a href="week12.html">Week 12</a>
+          <a href="week13.html">Week 13</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="top-nav">
+        <div class="logo-title">
+          <h1>GDM1_Alexandre Vanheel</h1>
+        </div>
+        <a href="index.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Terug
+        </a>
+      </header>
+
+      <main class="bento-grid">
+        <section class="bento-item hero-item">
+          <h2>
+            <i class="fas fa-calendar-alt"></i> Week 2: Reflectie & StuDay
+          </h2>
+          <p>
+            Een moment van rust, festiviteiten en een frisse blik op het werk.
+          </p>
+        </section>
+
+        <section class="bento-item main-text">
+          <h3><i class="fas fa-glass-cheers"></i> Stoom afblazen</h3>
+          <p>
+            Deze week stond er geen officieel lesmoment op de planning. Hoewel
+            dit bedoeld was voor zelfstudie, viel het samen met
+            <strong>StuDay</strong>. Ik moet eerlijk bekennen dat de focus die
+            dag meer op het vieren lag dan op het ontwerpen...
+          </p>
+        </section>
+
+        <section class="bento-item side-item">
+          <h3><i class="fas fa-search"></i> De frisse blik</h3>
+          <p>
+            Nadat de confetti was opgeruimd, zag ik door de afstand die ik nam
+            plotseling nieuwe <strong>verbeterpunten</strong>.
+          </p>
+        </section>
+
+        <section class="bento-item image-focus">
+          <img
+            src="Beelden weken html & css/NMBS/DSC_2663.jpg"
+            alt="Analyse van schetsen"
+          />
+          <div class="caption">STUDAY!</div>
+        </section>
+
+        <section class="bento-item small-box">
+          <h3><i class="fas fa-forward"></i> Ready?</h3>
+          <p>
+            Mentaal de overstap gemaakt naar de <strong>digitale tools</strong>.
+          </p>
+        </section>
+
+        <div class="button-item">
+          <a
+            href="https://github.com/AlexandreVanheel"
+            target="_blank"
+            class="action-link"
+          >
+            <i class="fab fa-github"></i><br />GitHub Repository
+          </a>
+        </div>
+
+        <section
+          class="bento-item full-width"
+          style="text-align: center; background: rgba(200, 182, 255, 0.1)"
+        >
+          <p style="font-style: italic; font-size: 1.1rem; margin: 0">
+            "Soms moet je even stoppen met kijken om het echt te kunnen zien."
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

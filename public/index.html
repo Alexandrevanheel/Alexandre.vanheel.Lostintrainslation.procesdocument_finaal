@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BP HTML 09 – Alexandre Vanheel – Overzicht</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* --- Volledige CSS overgenomen voor consistentie --- */
+      :root {
+        /* Kleuren */
+        --color-primary-light: #c8b6ff;
+        --color-primary-dark: #8e6bf0;
+        --color-text-light: #ffffff;
+        --color-text-dark: #333;
+        --glass-border: rgba(255, 255, 255, 0.18);
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        color: var(--color-text-light);
+        line-height: 1.6;
+        position: relative;
+        z-index: 2;
+        min-height: 100vh; /* Zorgt ervoor dat de achtergrond de hele pagina vult */
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* --- Achtergrond: 1. Fluid Gradient (Beweging) --- */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(135deg, #1f2740, #501d5a, #b35935, #18607f);
+        background-size: 400% 400%;
+        animation: fluidBackground 20s ease infinite;
+        filter: blur(100px) brightness(1.2);
+      }
+
+      @keyframes fluidBackground {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* --- Achtergrond: 2. Grainy (Ruis) Textuur toegevoegd --- */
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        /* Textuur: Herhalende witte ruis (transparant) */
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjY1IiBzdGl0Y2hUaWxlcz0ic3ByZWFkIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iLjA4Ii8+PC9zdmc+");
+        background-size: cover;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 900px; /* smaller voor overzichtspagina */
+        margin: auto;
+        padding: 0 15px;
+      }
+
+      /* --- HEADER & TITEL --- */
+      .main-header {
+        padding: 80px 0 40px;
+        text-align: center;
+      }
+
+      .main-header h1 {
+        font-size: 3em;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        color: var(--color-primary-light);
+      }
+
+      .main-header p {
+        font-size: 1.2em;
+        opacity: 0.8;
+      }
+
+      /* --- WEEK NAVIGATIE LIJST --- */
+      .week-nav {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .week-item {
+        /* Glassmorphism op de links */
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--glass-shadow);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .week-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .week-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        padding: 25px 30px;
+        color: var(--color-text-light);
+      }
+
+      .week-link h2 {
+        font-size: 1.8em;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .week-link p {
+        margin: 0;
+        opacity: 0.7;
+      }
+
+      .arrow-icon {
+        font-size: 24px;
+        color: var(--color-primary-light);
+      }
+
+      /* Media Query voor kleinere schermen */
+      @media (max-width: 600px) {
+        .main-header h1 {
+          font-size: 2em;
+        }
+        .week-link {
+          padding: 20px;
+        }
+        .week-link h2 {
+          font-size: 1.4em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container">
+        <p style="margin: 0; font-size: 1em; opacity: 0.7">BP HTML 09</p>
+        <h1>ALEXANDRE VANHEEL</h1>
+        <p>Overzicht van de Opdrachten per Week</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <ul class="week-nav">
+        <li class="week-item">
+          <a href="week1.html" class="week-link">
+            <div>
+              <h2><i class="fas fa-edit"></i> WEEK 1</h2>
+              <p>Onderzoek & Conceptbepaling</p>
+            </div>
+            <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+          </a>
+        </li>
+
+        <li class="week-item">
+          <a href="week2.html" class="week-link">
+            <div>
+              <h2><i class="fas fa-paint-brush"></i> WEEK 2</h2>
+              <p>Papieren Schetsen (Sketching)</p>
+            </div>
+            <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+          </a>
+        </li>
+
+        <li class="week-item">
+          <a href="week3.html" class="week-link">
+            <div>
+              <h2><i class="fas fa-laptop-code"></i> WEEK 3</h2>
+              <p>Low-Fidelity Wireframes (Figma)</p>
+            </div>
+            <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+          </a>
+        </li>
+
+        <li class="week-item" style="opacity: 0.5">
+          <a href="#" class="week-link">
+            <div>
+              <h2><i class="fas fa-wrench"></i> WEEK 4 (Toekomstig)</h2>
+              <p>High-Fidelity Mockups & Prototype</p>
+            </div>
+            <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 40px;
+        margin-top: auto;
+        opacity: 0.6;
+        font-size: 0.9em;
+      "
+    >
+      <p>&copy; 2025 Alexandre Vanheel</p>
+    </footer>
+  </body>
+</html>
